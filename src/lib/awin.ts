@@ -44,7 +44,6 @@ export interface AwinPartner {
  *   Sim Local LATAM      → 87123
  *   XTV                  → 110558
  *   b0arding.com         → 116441
- *   eSimShop HongKong    → 124780
  *   Promeed              → 100833
  *   Temptation Experience (US) → 23093
  *   Turbopass US         → 100613
@@ -114,16 +113,6 @@ export const AWIN_PARTNERS: AwinPartner[] = [
       "Stay connected across Latin America with affordable travel SIM and eSIM cards.",
     icon: "🌎",
     destinationUrl: "https://www.simlocal.com/",
-  },
-  {
-    id: "esimshop",
-    name: "eSimShop",
-    advertiserId: "124780",
-    category: "Travel eSIM",
-    description:
-      "Instant eSIM activation for Hong Kong and Asia — no physical SIM card required.",
-    icon: "📱",
-    destinationUrl: "https://esimshop.com/",
   },
   {
     id: "shopraise",

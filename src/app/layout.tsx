@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import GoogleTagManager from "@/components/GoogleTagManager";
 import AwinMasterTag from "@/components/AwinMasterTag";
 import { WebSiteJsonLd } from "@/components/JsonLd";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -83,6 +84,7 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
