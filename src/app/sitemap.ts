@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { destinations } from "@/lib/destinations";
+import { liteApiMode } from "@/lib/liteapi/client";
+import { MARKETS } from "@/lib/liteapi/markets";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://reservationsnew.com";
@@ -34,5 +36,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...destinationPages, ...blogPages];
+  // Direct-booking city pages go in the sitemap only once a live LiteAPI key is set.
+  const marketPages: MetadataRoute.Sitemap =
+    liteApiMode() === "live"
+      ? MARKETS.map((m) => ({
+          url: `${siteUrl}/hotels/${m.slug}`,
+          lastModified: new Date(),
+          changeFrequency: "daily" as const,
+          priority: 0.8,
+        }))
+      : [];
+
+  return [...staticPages, ...destinationPages, ...marketPages, ...blogPages];
 }
