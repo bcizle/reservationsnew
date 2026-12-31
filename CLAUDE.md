@@ -247,3 +247,16 @@ npm run lint     # ESLint
 6. **No test suite** — zero tests
 7. **No error tracking** — no Sentry or similar
 8. **Search form doesn't pass dates to affiliate links consistently** — some widgets ignore check-in/check-out params
+
+---
+
+## 13. Direct booking pilot (LiteAPI)
+
+Own checkout for hotels in pilot markets, so guests book on reservationsnew.com instead of jumping to a partner site. Inventory and payment come from LiteAPI (Nuitée); card entry happens in LiteAPI's Payment SDK, so we never touch card data.
+
+- **Switch:** `LITEAPI_API_KEY` (server-only). Empty = off ("coming soon"). `sand_...` key = test mode (purple banner, noindex). Live key = indexable, city pages added to the sitemap.
+- **Markets:** `src/lib/liteapi/markets.ts` (Las Vegas, Orlando, Park City).
+- **Pages:** `/hotels/[city]`, `/hotels/[city]/[name--liteapiId]`, `/checkout`, `/checkout/complete`, `/my-booking`. Unknown `/hotels/<slug>` still redirects to `/destinations`.
+- **API routes:** `/api/stays/{rates,prebook,book,lookup,cancel}`.
+- **Flow:** rates → prebook (`usePaymentSdk: true`) → guest details → Payment SDK → returnUrl `/checkout/complete?pid&tid` → book (`payment.method: TRANSACTION_ID`, `clientReference: rn-<prebookId>`).
+- **Display rules:** all-in total first (pay now + mandatory fees at hotel), cancellation policy beside every rate, "independent booking site" notice on every hotel and checkout page. Don't remove these: they're there for the FTC fee rule and to avoid looking like the hotel.

@@ -31,7 +31,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/hotels", destination: "/destinations", permanent: true },
-      { source: "/hotels/:slug", destination: "/destinations", permanent: true },
     ];
   },
 };
